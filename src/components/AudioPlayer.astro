@@ -1,4 +1,14 @@
 ---
+type Props = {
+  sermonTitle: string;
+  podcastTitle?: string | null;
+  seriesTitle?: string;
+  image: string;
+  audio?: string | null;
+};
+
+import { getImageMimeType } from "@lib/getImageMimeType";
+
 const { podcastTitle, sermonTitle, seriesTitle, image, audio } = Astro.props;
 const fullUrl = new URL(Astro.url, Astro.site);
 
@@ -10,7 +20,7 @@ const metadata = {
     {
       src: `${fullUrl.origin}${image}`,
       sizes: "800x800",
-      type: "image/jpg",
+      type: getImageMimeType(image),
     },
   ],
 };

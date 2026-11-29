@@ -1,4 +1,11 @@
 ---
+import type { Sermon } from "@types";
+
+type Props = {
+  prevSermon: Sermon;
+  nextSermon: Sermon;
+};
+
 const { prevSermon, nextSermon } = Astro.props;
 ---
 

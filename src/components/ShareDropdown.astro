@@ -1,6 +1,13 @@
 ---
 import PopoverShell from "./PopoverShell.astro";
 
+type Props = {
+  description: string;
+  title: string;
+  fullUrl: string;
+  tags: Array<string | undefined>;
+};
+
 const { description, title, tags, fullUrl } = Astro.props;
 ---
 

@@ -13,7 +13,7 @@ export type Heading = {
 };
 
 export type TOCHeading = Heading & {
-  subheadings: TOCHeading[];
+  subheadings: Array<TOCHeading>;
 };
 
 export type WeeklyMemory = {
@@ -49,6 +49,8 @@ export type Purpose = {
   group: Array<PurposeGroup>;
 };
 
+export type Sermon = CollectionEntry<"sermons">;
+
 export type SermonsAccumulator = {
-  [year: string]: CollectionEntry<"sermons">[];
+  [year: string]: Array<Sermon>;
 };

@@ -10,13 +10,19 @@ import SermonCard from "@components/SermonCard.astro";
 export async function getStaticPaths() {
   const sermons = await getCollection("sermons", ({ data }) => !data.draft);
 
-  const series = [...new Set(sermons.flatMap((sermon) => sermon.data.series || []))];
+  const uniqueSeries = new Map();
+  for (const sermon of sermons) {
+    const ref = sermon.data.series;
+    if (ref?.id && !uniqueSeries.has(ref.id)) {
+      uniqueSeries.set(ref.id, ref);
+    }
+  }
 
-  return series.map((item) => ({
+  return [...uniqueSeries.values()].map((item) => ({
     params: { id: item.id },
     props: {
       sermons: sermons
-        .filter((sermon) => sermon.data.series.id === item.id)
+        .filter((sermon) => sermon.data.series?.id === item.id)
         .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()),
     },
   }));

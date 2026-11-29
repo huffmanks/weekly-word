@@ -5,14 +5,14 @@ import type { Heading, TOCHeading } from "@types";
 import TableOfContentsHeading from "@components/TableOfContentsHeading.astro";
 import TableOfContentsVerse from "@components/TableOfContentsVerse.astro";
 
-type Props = { type: "headings"; items: Heading[] } | { type: "verses"; items: string[] };
+type Props = { type: "headings"; items: Array<Heading> } | { type: "verses"; items: Array<string> };
 
 const props = Astro.props;
 
 function buildToc() {
   if (props.type !== "headings") return;
 
-  const toc: TOCHeading[] = [];
+  const toc: Array<TOCHeading> = [];
   const parentByDepth = new Map<number, TOCHeading>();
 
   props.items.forEach((h) => {

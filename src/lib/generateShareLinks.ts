@@ -1,7 +1,7 @@
 interface ShareDetails {
   url: string;
   title: string;
-  tags?: string[];
+  tags?: Array<string>;
 }
 
 const encode = encodeURIComponent;

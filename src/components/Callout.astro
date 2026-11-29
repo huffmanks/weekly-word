@@ -1,7 +1,7 @@
 ---
-interface Props {
+type Props = {
   type?: "default" | "info" | "warning" | "error";
-}
+};
 
 const { type = "default" } = Astro.props;
 

@@ -15,7 +15,7 @@ type Props = {
 const { item, linkToDay = true } = Astro.props;
 ---
 
-<article class="relative isolate overflow-hidden rounded-md [mask-image:linear-gradient(white,white)]">
+<article class="relative isolate overflow-hidden rounded-md mask-[linear-gradient(white,white)]">
   <div
     class="absolute inset-0 z-0 scale-105 bg-cover bg-center blur-xs"
     style={{ backgroundImage: `url(/purposes/${item.day}_${item.id}.webp)` }}></div>
