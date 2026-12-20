@@ -1,13 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 
-import { SITE_CONFIG } from "@constants";
-import { cn } from "@lib/utils";
-import type { SermonsAccumulator } from "@types";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/constants";
+import { cn } from "@/lib/utils";
+import type { SermonsAccumulator } from "@/types";
 
-import Container from "@components/Container.astro";
-import SermonCard from "@components/SermonCard.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@/components/Container.astro";
+import SermonCard from "@/components/SermonCard.astro";
 
 const data = (await getCollection("sermons", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()

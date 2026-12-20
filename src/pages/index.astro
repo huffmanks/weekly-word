@@ -1,12 +1,12 @@
 ---
 import { getCollection } from "astro:content";
 
-import { NUMBER_OF_HOMEPAGE_SERMONS, SITE_CONFIG } from "@constants";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { NUMBER_OF_HOMEPAGE_SERMONS, SITE_CONFIG } from "@/lib/constants";
 
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import SermonCard from "@components/SermonCard.astro";
+import Container from "@/components/Container.astro";
+import Link from "@/components/Link.astro";
+import SermonCard from "@/components/SermonCard.astro";
 
 const sermons = (await getCollection("sermons", ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())

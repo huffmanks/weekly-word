@@ -1,8 +1,9 @@
 ---
 import { getEntry } from "astro:content";
 
+import type { Sermon } from "@/types";
+
 import FormattedDate from "@/components/FormattedDate.astro";
-import type { Sermon } from "@types";
 
 type Props = {
   entry: Sermon;

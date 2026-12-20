@@ -1,17 +1,17 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
 
-import BaseLayout from "@layouts/BaseLayout.astro";
-import { readingTime } from "@lib/utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { readingTime } from "@/lib/utils";
 
-import AudioPlayer from "@components/AudioPlayer.astro";
-import Container from "@components/Container.astro";
-import FormattedDate from "@components/FormattedDate.astro";
-import GoToButton from "@components/GoToButton.astro";
-import SermonBadge from "@components/SermonBadge.astro";
-import SermonNavigation from "@components/SermonNavigation.astro";
-import ShareDropdown from "@components/ShareDropdown.astro";
-import TableOfContents from "@components/TableOfContents.astro";
+import AudioPlayer from "@/components/AudioPlayer.astro";
+import Container from "@/components/Container.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import GoToButton from "@/components/GoToButton.astro";
+import SermonBadge from "@/components/SermonBadge.astro";
+import SermonNavigation from "@/components/SermonNavigation.astro";
+import ShareDropdown from "@/components/ShareDropdown.astro";
+import TableOfContents from "@/components/TableOfContents.astro";
 
 export async function getStaticPaths() {
   const sermons = (await getCollection("sermons", ({ data }) => !data.draft)).sort(

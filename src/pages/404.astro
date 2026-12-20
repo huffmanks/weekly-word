@@ -1,9 +1,9 @@
 ---
-import { SITE_CONFIG } from "@constants";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/constants";
 
-import Container from "@components/Container.astro";
-import GoToButton from "@components/GoToButton.astro";
+import Container from "@/components/Container.astro";
+import GoToButton from "@/components/GoToButton.astro";
 ---
 
 <BaseLayout title="404" description={SITE_CONFIG.description}>

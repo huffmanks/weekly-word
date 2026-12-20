@@ -1,9 +1,9 @@
 ---
-import { TOC_HEADING_DEPTH_MAXIMUM, TOC_HEADING_DEPTH_MINIMUM } from "@constants";
-import type { Heading, TOCHeading } from "@types";
+import { TOC_HEADING_DEPTH_MAXIMUM, TOC_HEADING_DEPTH_MINIMUM } from "@/lib/constants";
+import type { Heading, TOCHeading } from "@/types";
 
-import TableOfContentsHeading from "@components/TableOfContentsHeading.astro";
-import TableOfContentsVerse from "@components/TableOfContentsVerse.astro";
+import TableOfContentsHeading from "@/components/TableOfContentsHeading.astro";
+import TableOfContentsVerse from "@/components/TableOfContentsVerse.astro";
 
 type Props = { type: "headings"; items: Array<Heading> } | { type: "verses"; items: Array<string> };
 

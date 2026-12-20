@@ -1,11 +1,11 @@
 ---
 import { getCollection } from "astro:content";
 
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
-import Container from "@components/Container.astro";
-import GoToButton from "@components/GoToButton.astro";
-import PodcastCard from "@components/PodcastCard.astro";
+import Container from "@/components/Container.astro";
+import GoToButton from "@/components/GoToButton.astro";
+import PodcastCard from "@/components/PodcastCard.astro";
 
 export async function getStaticPaths() {
   const sermons = (await getCollection("sermons", ({ data }) => !data.draft)).filter((sermon) => {

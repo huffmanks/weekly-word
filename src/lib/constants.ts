@@ -1,4 +1,41 @@
-export const bookMap: Record<string, string> = {
+import type { Site } from "@/types";
+
+export const NUMBER_OF_HOMEPAGE_SERMONS = 4;
+export const TOC_HEADING_DEPTH_MINIMUM = 2;
+export const TOC_HEADING_DEPTH_MAXIMUM = 3;
+
+export const SITE_CONFIG: Site = {
+  title: "Weekly Word",
+  description: "Personal collection of my sermon notes and thoughts from each week.",
+  email: "hello@huffmanks.com",
+};
+
+export const AP_STYLE_MONTHS = [
+  "Jan.",
+  "Feb.",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "Aug.",
+  "Sept.",
+  "Oct.",
+  "Nov.",
+  "Dec.",
+] as const;
+
+export const DAYS_OF_WEEK = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+
+export const BOOK_MAP: Record<string, string> = {
   Genesis: "GEN",
   Exodus: "EXO",
   Leviticus: "LEV",
@@ -67,7 +104,7 @@ export const bookMap: Record<string, string> = {
   Revelation: "REV",
 };
 
-const bibleVersions: Record<string, { id: number; code: string }> = {
+export const BIBLE_VERSIONS: Record<string, { id: number; code: string }> = {
   ESV: { id: 59, code: "ESV" },
   KJV: { id: 1, code: "KJV" },
   NKJV: { id: 114, code: "NKJV" },
@@ -75,32 +112,3 @@ const bibleVersions: Record<string, { id: number; code: string }> = {
   NLT: { id: 206, code: "NLT" },
   ASV: { id: 12, code: "ASV" },
 };
-
-export function generateBibleUrl(ref: string, bibleVersion = "NIV") {
-  const version = bibleVersions[bibleVersion];
-  if (!version) return null;
-
-  const verseMatch = ref.match(/^([\d ]?[A-Za-z ]+)\s+(\d+):([\d,-\s]+)$/);
-  const chapterMatch = ref.match(/^([\d ]?[A-Za-z ]+)\s+(\d+)$/);
-
-  if (verseMatch) {
-    const [, book, chapter, verses] = verseMatch;
-
-    const code = bookMap[book.trim()];
-    if (!code) return null;
-
-    const versePart = verses.replace(/\s+/g, "");
-    return `https://www.bible.com/bible/${version.id}/${code}.${chapter}.${versePart}.${version.code}`;
-  }
-
-  if (chapterMatch) {
-    const [, book, chapter] = chapterMatch;
-
-    const code = bookMap[book.trim()];
-    if (!code) return null;
-
-    return `https://www.bible.com/bible/${version.id}/${code}.${chapter}.${version.code}`;
-  }
-
-  return null;
-}

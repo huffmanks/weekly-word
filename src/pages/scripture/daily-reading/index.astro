@@ -1,6 +1,6 @@
 ---
 import weeklyVerses from "@/data/scripture_daily-reading.json";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const schedule = weeklyVerses.map(({ date, id }) => ({ date, id }));
 ---
@@ -9,9 +9,9 @@ const schedule = weeklyVerses.map(({ date, id }) => ({ date, id }));
   <div id="schedule-data" data-schedule={JSON.stringify(schedule)}></div>
 
   <script>
-    import { generateDailyReadingMeta } from "@lib/generateScriptureMeta";
-    import { paramOverrideDateTime } from "@lib/utils";
-    import type { DailyReading } from "@types";
+    import { generateDailyReadingMeta } from "@/lib/generate-scripture-meta";
+    import { paramOverrideDateTime } from "@/lib/utils";
+    import type { DailyReading } from "@/types";
 
     const dataEl = document.getElementById("schedule-data");
     const schedule = dataEl

@@ -1,5 +1,5 @@
 ---
-import PopoverShell from "./PopoverShell.astro";
+import PopoverShell from "@/components/PopoverShell.astro";
 
 type Props = {
   description: string;
@@ -129,7 +129,8 @@ const { description, title, tags, fullUrl } = Astro.props;
 </PopoverShell>
 
 <script>
-  import { generateShareLinks, socialWindow } from "@lib/generateShareLinks";
+  import { generateShareLinks, socialWindow } from "@/lib/generate-share-links";
+
   const shareFacebook = document.querySelector("#share-facebook") as HTMLDivElement;
   const shareLinkedIn = document.querySelector("#share-linkedin") as HTMLDivElement;
   const shareX = document.querySelector("#share-x") as HTMLDivElement;

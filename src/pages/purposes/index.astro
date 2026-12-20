@@ -1,7 +1,9 @@
 ---
-import PurposeCard from "@components/PurposeCard.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+import PurposeCard from "@/components/PurposeCard.astro";
 
 const [purposes] = await getCollection("purposes");
 ---

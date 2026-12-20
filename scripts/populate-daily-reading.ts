@@ -1,10 +1,11 @@
-import type { DailyReading } from "@types";
 import { ApiClient, BibleClient } from "@youversion/platform-core";
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { bookMap } from "../src/lib/generateBibleUrl.ts";
+import { BOOK_MAP } from "@/lib/constants.ts";
+import type { DailyReading } from "@/types";
+
 import dailyReadings from "./init_daily-reading.json" with { type: "json" };
 
 const __filename = fileURLToPath(import.meta.url);
@@ -25,9 +26,9 @@ function parseChapterString(chapterStr: string) {
   const bookName = chapterStr.substring(0, lastSpaceIndex).trim();
   const chapterNum = parseInt(chapterStr.substring(lastSpaceIndex + 1), 10);
 
-  const bookAbbr = bookMap[bookName];
+  const bookAbbr = BOOK_MAP[bookName];
   if (!bookAbbr) {
-    throw new Error(`Book name "${bookName}" not found in bookMap.`);
+    throw new Error(`Book name "${bookName}" not found in BOOK_MAP.`);
   }
 
   return { bookAbbr, chapterNum };

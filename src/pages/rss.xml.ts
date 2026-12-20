@@ -2,8 +2,9 @@ import rss, { type RSSFeedItem } from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { getCollection, getEntry } from "astro:content";
 
-import { SITE_CONFIG } from "@constants";
 import { parse } from "marked";
+
+import { SITE_CONFIG } from "@/lib/constants";
 
 export async function GET(context: APIContext) {
   const sermons = await getCollection("sermons", ({ data }) => !data.draft);

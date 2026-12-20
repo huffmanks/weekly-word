@@ -1,13 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 
-import { SITE_CONFIG } from "@constants";
-import { cn } from "@lib/utils";
-import type { SermonsAccumulator } from "@types";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/constants";
+import { cn } from "@/lib/utils";
+import type { SermonsAccumulator } from "@/types";
 
-import Container from "@components/Container.astro";
-import PodcastCard from "@components/PodcastCard.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@/components/Container.astro";
+import PodcastCard from "@/components/PodcastCard.astro";
 
 const data = (await getCollection("sermons", ({ data }) => !data.draft))
   .filter((sermon) => {

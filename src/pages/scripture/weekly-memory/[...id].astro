@@ -2,13 +2,13 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { generateBibleUrl } from "@lib/generateBibleUrl";
-import { generateWeeklyMemoryMeta } from "@lib/generateScriptureMeta";
-import type { WeeklyMemory } from "@types";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { generateBibleUrl } from "@/lib/generate-bible-url";
+import { generateWeeklyMemoryMeta } from "@/lib/generate-scripture-meta";
+import type { WeeklyMemory } from "@/types";
 
-import Container from "@components/Container.astro";
-import GoToButton from "@components/GoToButton.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@/components/Container.astro";
+import GoToButton from "@/components/GoToButton.astro";
 
 export async function getStaticPaths() {
   const filePath = path.join(process.cwd(), "src", "data", "scripture_weekly-memory.json");

@@ -2,14 +2,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { generateBibleUrl } from "@lib/generateBibleUrl";
-import { generateDailyReadingMeta } from "@lib/generateScriptureMeta";
-import { readingTime } from "@lib/utils";
-import type { DailyReading } from "@types";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { generateBibleUrl } from "@/lib/generate-bible-url";
+import { generateDailyReadingMeta } from "@/lib/generate-scripture-meta";
+import { readingTime } from "@/lib/utils";
+import type { DailyReading } from "@/types";
 
-import Container from "@components/Container.astro";
-import GoToButton from "@components/GoToButton.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import Container from "@/components/Container.astro";
+import GoToButton from "@/components/GoToButton.astro";
 
 export async function getStaticPaths() {
   const filePath = path.join(process.cwd(), "src", "data", "scripture_daily-reading.json");

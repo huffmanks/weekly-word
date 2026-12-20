@@ -1,9 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 
-import GoToButton from "@components/GoToButton.astro";
-import PurposeCard from "@components/PurposeCard.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+import GoToButton from "@/components/GoToButton.astro";
+import PurposeCard from "@/components/PurposeCard.astro";
 
 export async function getStaticPaths() {
   const collection = await getCollection("purposes");

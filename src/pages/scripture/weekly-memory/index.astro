@@ -1,6 +1,6 @@
 ---
 import weeklyVerses from "@/data/scripture_weekly-memory.json";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const availableIds = weeklyVerses.map(({ id }) => id).sort((a, b) => a - b);
 ---
@@ -9,7 +9,7 @@ const availableIds = weeklyVerses.map(({ id }) => id).sort((a, b) => a - b);
   <div id="schedule-data" data-ids={JSON.stringify(availableIds)}></div>
 
   <script>
-    import { generateWeeklyMemoryMeta } from "@lib/generateScriptureMeta";
+    import { generateWeeklyMemoryMeta } from "@/lib/generate-scripture-meta";
 
     const dataEl = document.getElementById("schedule-data");
     const ids: Array<number> = dataEl ? JSON.parse(dataEl.dataset.ids || "[]") : [];

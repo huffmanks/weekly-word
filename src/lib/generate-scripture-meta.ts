@@ -1,27 +1,4 @@
-const MONTHS = [
-  "Jan.",
-  "Feb.",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "Aug.",
-  "Sept.",
-  "Oct.",
-  "Nov.",
-  "Dec.",
-] as const;
-
-const DAYS = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-] as const;
+import { AP_STYLE_MONTHS, DAYS_OF_WEEK } from "@/lib/constants";
 
 function getFirstMondayOfYear(year: number): Date {
   const jan1 = new Date(year, 0, 1, 12, 0, 0);
@@ -67,8 +44,8 @@ export function generateWeeklyMemoryMeta(weekId?: number) {
   const endOfWeek = new Date(startOfWeek);
   endOfWeek.setDate(endOfWeek.getDate() + 6);
 
-  const startMonth = MONTHS[startOfWeek.getMonth()];
-  const endMonth = MONTHS[endOfWeek.getMonth()];
+  const startMonth = AP_STYLE_MONTHS[startOfWeek.getMonth()];
+  const endMonth = AP_STYLE_MONTHS[endOfWeek.getMonth()];
   const startDay = startOfWeek.getDate();
   const endDay = endOfWeek.getDate();
 
@@ -91,8 +68,8 @@ export function generateDailyReadingMeta(itemDate?: string) {
   if (day === 6) date.setDate(date.getDate() + 2);
   if (day === 0) date.setDate(date.getDate() + 1);
 
-  const dayName = DAYS[date.getDay()];
-  const monthName = MONTHS[date.getMonth()];
+  const dayName = DAYS_OF_WEEK[date.getDay()];
+  const monthName = AP_STYLE_MONTHS[date.getMonth()];
   const dayOfMonth = date.getDate();
 
   const label = `${dayName}, ${monthName} ${dayOfMonth}`;

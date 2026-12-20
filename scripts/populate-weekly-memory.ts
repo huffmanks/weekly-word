@@ -1,10 +1,11 @@
-import type { WeeklyMemory } from "@types";
 import { ApiClient, BibleClient } from "@youversion/platform-core";
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { bookMap } from "../src/lib/generateBibleUrl.ts";
+import { BOOK_MAP } from "@/lib/constants.ts";
+import type { WeeklyMemory } from "@/types";
+
 import inputVerses from "./init_weekly-memory.json" with { type: "json" };
 
 const __filename = fileURLToPath(import.meta.url);
@@ -31,9 +32,9 @@ function parseVerseToPassageId(verseStr: string): string {
   const bookName = rest.substring(0, lastSpaceIndex).trim();
   const chapterNum = rest.substring(lastSpaceIndex + 1).trim();
 
-  const bookAbbr = bookMap[bookName];
+  const bookAbbr = BOOK_MAP[bookName];
   if (!bookAbbr) {
-    throw new Error(`Book name "${bookName}" not found in bookMap.`);
+    throw new Error(`Book name "${bookName}" not found in BOOK_MAP.`);
   }
 
   return `${bookAbbr}.${chapterNum}.${verseNum}`;

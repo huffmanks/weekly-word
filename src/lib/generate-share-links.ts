@@ -1,11 +1,3 @@
-interface ShareDetails {
-  url: string;
-  title: string;
-  tags?: Array<string>;
-}
-
-const encode = encodeURIComponent;
-
 export function socialWindow(url: string): void {
   const width = 600;
   const height = 400;
@@ -18,6 +10,14 @@ export function socialWindow(url: string): void {
     `toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=yes, copyhistory=no, width=${width}, height=${height}, top=${top}, left=${left}`
   );
 }
+
+type ShareDetails = {
+  url: string;
+  title: string;
+  tags?: Array<string>;
+};
+
+const encode = encodeURIComponent;
 
 export function generateShareLinks(details: ShareDetails) {
   const encodedUrl = encode(details.url);
