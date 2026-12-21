@@ -1,17 +1,17 @@
 import { ApiClient, BibleClient } from "@youversion/platform-core";
-import fs from "fs/promises";
-import path from "path";
-import { fileURLToPath } from "url";
+import { mkdir, writeFile } from "fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { BOOK_MAP } from "@/lib/constants.ts";
-import type { WeeklyMemory } from "@/types";
+import { BOOK_MAP } from "../src/lib/constants.ts";
+import type { WeeklyMemory } from "../src/types";
+import inputVerses from "./input/init_weekly-memory.json" with { type: "json" };
 
-import inputVerses from "./init_weekly-memory.json" with { type: "json" };
+const CURRENT_PATH = dirname(fileURLToPath(import.meta.url));
+const OUTPUT_PATH = join(CURRENT_PATH, "output/new_weekly-memory.json");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const VERSION_ID = 111;
 const API_KEY = process.env.YOUVERSION_API_KEY;
-
 if (!API_KEY) throw new Error("No API key provided.");
 
 const apiClient = new ApiClient({ appKey: API_KEY });
@@ -71,17 +71,14 @@ async function populateVerseTexts(verses: Array<Omit<WeeklyMemory, "text">>, ver
   return updatedVerses;
 }
 
-const VERSION_ID = 111;
-const outputPath = path.join(__dirname, "new_weekly-memory.json");
-
 async function main() {
   try {
     const finalData = await populateVerseTexts(inputVerses, VERSION_ID);
 
-    await fs.mkdir(path.dirname(outputPath), { recursive: true });
-    await fs.writeFile(outputPath, JSON.stringify(finalData, null, 2), "utf-8");
+    await mkdir(dirname(OUTPUT_PATH), { recursive: true });
+    await writeFile(OUTPUT_PATH, JSON.stringify(finalData, null, 2), "utf-8");
 
-    console.log(`Data successfully saved to ${outputPath}`);
+    console.log(`Data successfully saved to ${OUTPUT_PATH}`);
   } catch (error) {
     console.error("An error occurred:", error);
   }

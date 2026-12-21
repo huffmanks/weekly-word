@@ -61,12 +61,19 @@ export function generateWeeklyMemoryMeta(weekId?: number) {
   };
 }
 
+const SEVEN_DAY_READING_START_YEAR = 2027;
+
 export function generateDailyReadingMeta(itemDate?: string) {
   const date = itemDate ? new Date(`${itemDate}T12:00:00`) : new Date();
 
-  const day = date.getDay();
-  if (day === 6) date.setDate(date.getDate() + 2);
-  if (day === 0) date.setDate(date.getDate() + 1);
+  const isSevenDaySchedule = date.getFullYear() >= SEVEN_DAY_READING_START_YEAR;
+
+  if (!isSevenDaySchedule) {
+    const day = date.getDay();
+
+    if (day === 6) date.setDate(date.getDate() + 2);
+    if (day === 0) date.setDate(date.getDate() + 1);
+  }
 
   const dayName = DAYS_OF_WEEK[date.getDay()];
   const monthName = AP_STYLE_MONTHS[date.getMonth()];

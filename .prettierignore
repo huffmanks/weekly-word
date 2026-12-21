@@ -6,4 +6,4 @@ public/
 dist/
 .astro/
 src/content/
-src/data/
+scripts/output/

@@ -23,15 +23,19 @@ export type WeeklyMemory = {
 };
 
 export type DailyReading = {
-  id: number;
+  id: string;
   chapter: string;
-  date: string;
   verses: Array<DailyReadingVerse>;
 };
 
 export type DailyReadingVerse = {
-  number: number;
+  number: string;
   text: string;
+};
+
+export type DailyReadingSchedule = {
+  id: string;
+  date: string;
 };
 
 export type PurposeGroup = {

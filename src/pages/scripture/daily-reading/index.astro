@@ -1,21 +1,19 @@
 ---
-import weeklyVerses from "@/data/scripture_daily-reading.json";
+import readingSchedule from "@/data/scripture_daily-reading-schedule.json";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const schedule = weeklyVerses.map(({ date, id }) => ({ date, id }));
 ---
 
 <BaseLayout title="Redirecting..." description="Going to today's daily reading.">
-  <div id="schedule-data" data-schedule={JSON.stringify(schedule)}></div>
+  <div id="schedule-data" data-schedule={JSON.stringify(readingSchedule)}></div>
 
   <script>
     import { generateDailyReadingMeta } from "@/lib/generate-scripture-meta";
     import { paramOverrideDateTime } from "@/lib/utils";
-    import type { DailyReading } from "@/types";
+    import type { DailyReadingSchedule } from "@/types";
 
     const dataEl = document.getElementById("schedule-data");
     const schedule = dataEl
-      ? (JSON.parse(dataEl.dataset.schedule || "[]") as Array<DailyReading>)
+      ? (JSON.parse(dataEl.dataset.schedule || "[]") as Array<DailyReadingSchedule>)
       : [];
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -34,7 +32,7 @@ const schedule = weeklyVerses.map(({ date, id }) => ({ date, id }));
       schedule[schedule.length - 1];
 
     if (match) {
-      window.location.replace(`/scripture/daily-reading/${match.id}`);
+      window.location.replace(`/scripture/daily-reading/${match.date}`);
     }
   </script>
 </BaseLayout>
