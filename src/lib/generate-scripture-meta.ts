@@ -78,8 +78,9 @@ export function generateDailyReadingMeta(itemDate?: string) {
   const dayName = DAYS_OF_WEEK[date.getDay()];
   const monthName = AP_STYLE_MONTHS[date.getMonth()];
   const dayOfMonth = date.getDate();
+  const year = date.getFullYear();
 
-  const label = `${dayName}, ${monthName} ${dayOfMonth}`;
+  const label = `${dayName}, ${monthName} ${dayOfMonth}, ${year}`;
   const localISODate = new Intl.DateTimeFormat("en-CA").format(date);
 
   return {
